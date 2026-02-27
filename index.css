@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #7B1E2B;
+  --color-maroon-light: #912a38;
+  --color-maroon-dark: #5e1620;
+  --color-gold: #D4AF37;
+  --color-gold-light: #e0c060;
+  --color-gold-dark: #b08d24;
+  --color-ivory: #FFF8ED;
+  --color-ivory-dark: #f7f0e1;
+  --color-emerald: #1E7F5C;
+  --color-warm-orange: #E67E22;
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ivory text-slate-900 font-sans;
+  }
+}
+
+@layer components {
+  .decorative-border {
+    @apply border-2 border-gold relative;
+  }
+  .decorative-border::before {
+    content: "";
+    @apply absolute inset-0.5 border border-gold pointer-events-none;
+  }
+  .gold-glow {
+    @apply hover:shadow-[0_0_20px_rgba(212,175,55,0.2)];
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
